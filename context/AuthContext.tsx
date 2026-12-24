@@ -13,7 +13,6 @@ type AuthValue = {
   loading: boolean;
   login: (email: string, password: string) => Promise<User>;
   register: (payload: RegisterInput) => Promise<User>;
-  loginWithGoogle: (credential: string) => Promise<User>;
   logout: () => Promise<void>;
 };
 
@@ -43,19 +42,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return data.user;
   }
 
-  async function loginWithGoogle(credential: string) {
-    const data = await api<AuthResponse>("/auth/google", { method: "POST", body: { credential } });
-    setUser(data.user);
-    return data.user;
-  }
-
   async function logout() {
     await api("/auth/logout", { method: "POST" }).catch(() => {});
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
