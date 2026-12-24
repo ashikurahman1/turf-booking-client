@@ -14,6 +14,7 @@ import { Loading, Notice, Spinner } from "@/components/ui";
 const GOOGLE_PROBLEMS: Record<string, string | undefined> = {
   failed: "Google sign-in did not work. Please try again.",
   blocked: "Your account is blocked",
+  setup: "Google sign-in is not set up yet. Please use your email and password.",
 };
 
 export default function LoginPage() {
