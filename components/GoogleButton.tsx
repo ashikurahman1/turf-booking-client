@@ -21,6 +21,12 @@ export default function GoogleButton({ onCredential }: { onCredential: (credenti
   const ref = useRef<HTMLDivElement>(null);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
+  // Always call the newest handler, without setting Google up again when it changes.
+  const latest = useRef(onCredential);
+  useEffect(() => {
+    latest.current = onCredential;
+  }, [onCredential]);
+
   useEffect(() => {
     if (!clientId) return;
     const script = document.createElement("script");
@@ -29,20 +35,21 @@ export default function GoogleButton({ onCredential }: { onCredential: (credenti
     script.onload = () => {
       window.google?.accounts.id.initialize({
         client_id: clientId,
-        callback: (r) => onCredential(r.credential),
+        callback: (r) => latest.current(r.credential),
       });
       if (ref.current)
         window.google?.accounts.id.renderButton(ref.current, {
           theme: "outline",
           size: "large",
-          width: 320,
+          // Google needs a number: as wide as the form, within its limits of 200 to 400.
+          width: Math.min(400, Math.max(200, ref.current.clientWidth)),
         });
     };
     document.body.appendChild(script);
     return () => {
       script.remove();
     };
-  }, [clientId, onCredential]);
+  }, [clientId]);
 
   if (!clientId) return null;
   return <div ref={ref} className="flex justify-center" />;
