@@ -7,7 +7,7 @@ import { EmptyState, ErrorState, Loading, PageHead } from "@/components/ui";
 type Payment = {
   id: string;
   amount: number;
-  status: "PENDING" | "PAID" | "FAILED";
+  status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
   user?: { name: string; email: string };
   booking?: { date: string; slotHour: number; turf?: { name: string } };
 };
@@ -15,6 +15,7 @@ type Payment = {
 const LABELS = {
   PAID: { text: "Paid", style: "bg-mint text-pitch" },
   PENDING: { text: "Not paid yet", style: "bg-[#fff0e6] text-[#8f3f0c]" },
+  REFUNDED: { text: "Refunded", style: "bg-[#eef0ef] text-muted" },
   FAILED: { text: "Failed", style: "bg-[#fbeae8] text-foul" },
 };
 

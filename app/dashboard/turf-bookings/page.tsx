@@ -24,7 +24,7 @@ export default function TurfBookingsPage() {
   }, [load]);
 
   async function act(id: string, action: "approve" | "complete" | "cancel") {
-    if (action === "cancel" && !confirm("Cancel this player's booking?")) return;
+    if (action === "cancel" && !confirm("Cancel this player's booking? If they paid, the money goes back to them.")) return;
     setProblem("");
     try {
       await api(`/bookings/${id}/${action}`, { method: "PATCH" });

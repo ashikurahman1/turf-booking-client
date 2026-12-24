@@ -46,10 +46,11 @@ export default function MyBookingsPage() {
       window.location.href = url;
     });
 
-  const cancel = (id: string) =>
-    run(id, async () => {
-      if (!confirm("Cancel this booking? The hour opens up for others.")) return;
-      await api(`/bookings/${id}/cancel`, { method: "PATCH" });
+  const cancel = (b: Booking) =>
+    run(b.id, async () => {
+      const money = b.status === "PAID" ? ` You get ${taka(b.amount)} back.` : "";
+      if (!confirm(`Cancel this booking? The hour opens up for others.${money}`)) return;
+      await api(`/bookings/${b.id}/cancel`, { method: "PATCH" });
       await load();
     });
 
@@ -95,12 +96,13 @@ export default function MyBookingsPage() {
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <StatusBadge status={b.status} />
                     <span className="font-semibold">{taka(b.amount)}</span>
+                    {b.payment?.status === "REFUNDED" && <span className="text-muted">Money refunded</span>}
                     {b.holdUntil && <PayTimer until={b.holdUntil} onEnd={load} />}
                   </div>
                 </div>
                 <div className="flex gap-2">
                   {["PENDING", "PAID"].includes(b.status) && (
-                    <button onClick={() => cancel(b.id)} disabled={acting === b.id} className="btn-quiet">
+                    <button onClick={() => cancel(b)} disabled={acting === b.id} className="btn-quiet">
                       Cancel
                     </button>
                   )}
