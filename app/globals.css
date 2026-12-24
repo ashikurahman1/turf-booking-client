@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Design tokens. Every colour in the app comes from here. */
+@theme {
+  --font-sans: var(--font-archivo), "Nirmala UI", "Noto Sans Bengali", system-ui, sans-serif;
+
+  --color-paper: #f3f6f3; /* page background */
+  --color-ink: #12211b; /* main text */
+  --color-muted: #55665e; /* secondary text */
+  --color-line: #d8e0da; /* borders */
+  --color-pitch: #0e6b41; /* brand green */
+  --color-night: #0a3d29; /* dark green bands */
+  --color-mint: #e2f0e7; /* quiet green fill */
+  --color-bib: #ff7a33; /* main action, the orange of a training bib */
+  --color-bib-dark: #f0651b;
+  --color-foul: #b3261e; /* errors and destructive actions */
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  /* Tailwind v4 borders default to the text colour; use our line colour. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-bib);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Shared bases. @utility lets the classes below @apply them. */
+@utility panel {
+  @apply rounded-2xl border bg-white;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  /* Wide, heavy headings, like the lettering on a stadium sign. */
+  .display {
+    font-stretch: 118%;
+    @apply font-extrabold tracking-tight;
+  }
+  .btn-main {
+    @apply btn bg-bib text-ink hover:bg-bib-dark;
+  }
+  .btn-quiet {
+    @apply btn border bg-white hover:bg-mint;
+  }
+  .btn-small {
+    @apply inline-flex min-h-9 items-center rounded-lg border bg-white px-3 text-xs font-semibold whitespace-nowrap transition-colors hover:bg-mint disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-[#b9c6be] bg-white px-3 py-2 text-base placeholder:text-[#6b7b73];
+  }
+  .field[aria-invalid="true"] {
+    @apply border-foul;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+  .table-wrap {
+    @apply panel relative overflow-x-auto;
+  }
+  .table-wrap table {
+    @apply w-full text-left text-sm;
+  }
+  .table-wrap th {
+    @apply border-b px-4 py-3 font-semibold whitespace-nowrap text-muted;
+  }
+  .table-wrap td {
+    @apply border-b px-4 py-3 align-middle;
+  }
+  .table-wrap tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
